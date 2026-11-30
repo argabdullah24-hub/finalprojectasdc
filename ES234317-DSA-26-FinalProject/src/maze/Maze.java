@@ -1,6 +1,8 @@
+
 package maze;
 
 import java.util.List;
+import java.util.ArrayList;
 
 public final class Maze {
     private final List<String> rows;
@@ -10,28 +12,28 @@ public final class Maze {
     public Maze(String... lines) {
         rows = List.of(lines);
         if (rows.isEmpty() || rows.get(0).isEmpty()) {
-            throw new IllegalArgumentException("Supply a non-empty map.");
+            throw new IllegalArgumentException("berikan map yang tidak kosong");
         }
         Cell s = null;
         Cell e = null;
         for (int r = 0; r < height(); r++) {
             String line = rows.get(r);
             if (line.length() != width() || !line.matches("[.#SE]+")) {
-                throw new IllegalArgumentException("Check row widths and map symbols.");
+                throw new IllegalArgumentException("periksa lebar baris dan simbol peta");
             }
             for (int c = 0; c < width(); c++) {
                 char symbol = line.charAt(c);
                 if (symbol == 'S') {
-                    if (s != null) throw new IllegalArgumentException("Multiple starts.");
+                    if (s != null) throw new IllegalArgumentException("beberapa kali mulai");
                     s = new Cell(r, c);
                 }
                 if (symbol == 'E') {
-                    if (e != null) throw new IllegalArgumentException("Multiple exits.");
+                    if (e != null) throw new IllegalArgumentException("Multiple exits");
                     e = new Cell(r, c);
                 }
             }
         }
-        if (s == null || e == null) throw new IllegalArgumentException("Require S and E.");
+        if (s == null || e == null) throw new IllegalArgumentException("Require S and E");
         start = s;
         exit = e;
     }
@@ -46,9 +48,28 @@ public final class Maze {
                 && rows.get(p.row()).charAt(p.col()) != '#';
     }
 
-    /** Legal destinations one move from an open cell. */
     public List<Cell> neighbours(Cell p) {
-        // TODO A: choose a fixed direction order, filter via open(), and document it.
-        return List.of();
+        List<Cell> result = new ArrayList<>();
+
+        if (!open(p)) {
+            return result;
+        }
+
+        int[][] directions = {
+            {-1, 0},
+            {1, 0},
+            {0, -1},
+            {0, 1}
+        };
+
+        for (int[] direction : directions) {
+            Cell next = p.offset(direction[0], direction[1]);
+
+            if (open(next)) {
+                result.add(next);
+            }
+        }
+
+        return result;
     }
 }

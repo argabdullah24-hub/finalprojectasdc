@@ -1,3 +1,4 @@
+
 package maze;
 
 import java.util.List;
@@ -26,9 +27,26 @@ public final class GameState {
 
     /** Return true only when the move is applied. */
     public boolean move(int dr, int dc) {
-        // TODO B: allow one legal orthogonal step before victory. Count it once.
-        return false;
+
+       
+        if (won()) {
+            return false;
+        }
+
+        Cell next = player.offset(dr, dc);
+
+       
+        if (!maze.neighbours(player).contains(next)) {
+            return false;
+        }
+
+        player = next;
+        moves++;
+
+        return true;
     }
 
-    public List<Cell> route() { return finder.path(maze, player, maze.exit()); }
+    public List<Cell> route() {
+        return finder.path(maze, player, maze.exit());
+    }
 }
