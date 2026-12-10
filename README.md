@@ -1,21 +1,37 @@
-# Maze Escape
+/* 
+ES234317-Algorithm and Data Structures
+Semester Ganjil, 2024/2025
+Group Capstone Project
+Group #1
+1 - 5026251172 - Irwan Maulana 1
+2 - 5026251147 - Aryansyah Achmad Fathi Robbani 2
+3 - 5026251189 - Arga Abdullah Firdhany 3
+*/
 
-A React, TypeScript, Vite, and React Three Fiber maze game. The 3D maze is
-rendered from a fixed orthographic camera directly overhead. Its traveler uses
-the animated GLB character in `model/source/model.glb`.
+# Maze Escape · ES234317
+Three-week Swing game for teams of two or three. Open `docs/Maze_Escape_Guide.pdf` for the assignment. Page 2 shows the UML. The editable diagram is embedded in the standalone LaTeX file.
 
-## Run locally
+## Build and run
+From this directory, using a JDK 17+ on a graphical desktop:
 
-```sh
-npm install
-npm run dev
-```
+    javac --release 17 -d out "@sources.txt"
+    java -cp out maze.Checks
+    java -cp out maze.MazeApp
 
-Use the arrow keys or **W, A, S, D** to move one cell at a time. Movement
-buttons are also available for touch screens. Use the sidebar hint and restart
-buttons, or press **R** to restart. The header sound switch controls the
-generated sound effects for steps, blocked moves, and reaching the exit.
+In an IDE, mark `src` and `test` as source and test roots and run `maze.MazeApp`. Append new Java file paths to `sources.txt`.
 
-Run `npm run build` to type-check and create the production build.
+## Controls
+- **Arrow keys** or **W, A, S, D** (or on-screen buttons) to move one cell at a time.
+- **H** or **Hint** button to highlight the next shortest-path step from BFS.
+- **R** or **Restart** button to reset the maze, move counter, and timer.
+- **Sound On / Off** button in the header to toggle synthesized Java sound effects.
 
-The original Java assignment remains in `ES234317-DSA-26-FinalProject/`.
+## Completed tasks
+- A. `Maze.neighbours` — define legal edges.
+- B. `GameState.move` — apply legal moves and count steps.
+- C. `BfsFinder.path` — discover cells and reconstruct a shortest path.
+- D. Custom 2.5D Swing/Java2D dark UI, animations, timer, and synthesized sound effects.
+
+Verify all milestones after changes:
+
+    java -cp out maze.Checks milestones
